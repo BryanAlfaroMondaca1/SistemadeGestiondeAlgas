@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de Producción - Sistema Algas{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">📝 Registro de Producción Diaria</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('registro_produccion') }}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="tipo_alga_id" class="form-label">Tipo de Alga:</label>
+                            <select class="form-select" id="tipo_alga_id" name="tipo_alga_id" required>
+                                <option value="">Seleccionar tipo...</option>
+                                {% for alga in tipos_alga %}
+                                <option value="{{ alga.id }}">{{ alga.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="sector" class="form-label">Sector de Cosecha:</label>
+                            <input type="text" class="form-control" id="sector" name="sector" 
+                                   placeholder="Ej: Sector Norte, Bahía Sur" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="cantidad_cosechada" class="form-label">Cantidad Cosechada (kg):</label>
+                            <input type="number" step="0.01" class="form-control" id="cantidad_cosechada" 
+                                   name="cantidad_cosechada" placeholder="0.00" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="volumen_procesado" class="form-label">Volumen Procesado (litros):</label>
+                            <input type="number" step="0.01" class="form-control" id="volumen_procesado" 
+                                   name="volumen_procesado" placeholder="0.00">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="observaciones" class="form-label">Observaciones:</label>
+                        <textarea class="form-control" id="observaciones" name="observaciones" 
+                                  rows="3" placeholder="Notas adicionales..."></textarea>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary me-md-2">Cancelar</a>
+                        <button type="submit" class="btn btn-success">Guardar Registro</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
