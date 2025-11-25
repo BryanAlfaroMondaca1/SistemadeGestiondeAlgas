@@ -104,21 +104,6 @@ tipos_alga:
 registro_produccion:
 - id, usuario_id, tipo_alga_id, cantidad_cosechada, volumen_procesado, sector, fecha_registro, observaciones
 
- Pruebas del Sistema
-
-El proyecto incluye suite de pruebas automatizadas:
-
-
-python test_app.py
-
-
-Las pruebas cubren:
-- Conexion a base de datos
-- Login de usuarios
-- Control de acceso
-- Registro de produccion
-- Generacion de reportes
-- Logout del sistema
 
  Seguridad Implementada
 
